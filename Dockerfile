@@ -33,7 +33,8 @@ COPY --from=build /usr/local/modsecurity/lib/ /usr/local/modsecurity/lib/
 COPY --from=build /usr/local/nginx/ /usr/local/nginx/
 RUN addgroup --system --gid 101 nginx && adduser --system -G nginx --no-create-home --home /nonexistent \
     --shell /bin/false --uid 101 nginx && ln -s /usr/local/nginx/sbin/nginx /bin/nginx && \
-    mkdir -p /opt/modsecurity/var/audit/ && apk upgrade && apk add --no-cache libstdc++ pcre2 git curl geoip libxml2 yajl && \
+    mkdir -p /opt/modsecurity/var/audit/ && apk upgrade zlib libssl3 libcrypto3 c-ares && \
+    apk add --no-cache libstdc++ pcre2 git curl geoip libxml2 yajl && \
     curl -L https://codeload.github.com/coreruleset/coreruleset/tar.gz/refs/tags/v${rules_version} \
     -o coreruleset-${rules_version}.tar.gz && mkdir -p /usr/src/owasp-modsecurity-crs && \
     tar -xzvf coreruleset-${rules_version}.tar.gz && rm -rf coreruleset-${rules_version}.tar.gz && \
