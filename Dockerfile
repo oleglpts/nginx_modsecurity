@@ -1,10 +1,10 @@
-ARG alpine_version=3.23.0
+ARG alpine_version=3.24.1
 
 # Version https://github.com/theonemule/docker-waf/tree/master for Alpine Linux
 # modsecurity_version=3.0.14
 
 FROM alpine:${alpine_version} AS build
-ARG nginx_version=1.29.4
+ARG nginx_version=1.31.1
 ARG modsecurity_nginx_version=1.0.4
 USER root
 RUN addgroup --system --gid 101 nginx && adduser --system -G nginx --no-create-home --home /nonexistent \
