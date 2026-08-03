@@ -22,7 +22,7 @@
 - **To enable real protection, change the SecRuleEngine parameter value from DetectionOnly to On
 in the modsecurity.conf file**
 
-### Install cosign v2.6.1 for signing and check signature
+### Install cosign v2.6.1 (or set COSIGN_OCI_EXPERIMENTAL=0) for signing and check signature
 - Cleaning image: \
   `$ cosign clean slacktomcat/alpine_drogon@{index_digest}`
 - Image signing: \

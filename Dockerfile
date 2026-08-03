@@ -4,7 +4,7 @@ ARG alpine_version=3.24.1
 # modsecurity_version=3.0.14
 
 FROM alpine:${alpine_version} AS build
-ARG nginx_version=1.31.1
+ARG nginx_version=1.31.3
 ARG modsecurity_nginx_version=1.0.4
 USER root
 RUN addgroup --system --gid 101 nginx && adduser --system -G nginx --no-create-home --home /nonexistent \
